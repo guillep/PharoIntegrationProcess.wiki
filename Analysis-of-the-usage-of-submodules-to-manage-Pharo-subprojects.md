@@ -65,35 +65,62 @@ git push
 
 Committing and pushing from parent works as usual. No extra work is required. The relationship between parent and child still works ok.
 
-### Scenario 2: Change child but not parent. Then commit and push child.
+### Scenario 2: change child but not parent. Try add and commit from parent
+
+This scenario checks wether add and commit operations work recursively or not in submodules. For that we create and add a file in the child submodule:
 
 ```bash
-# in parent directory
 cd Submodule_experiment_child
-touch newfile
-git status #=> sees newfile as it is a normal repo
+touch newfile2
 ```
 
-Here we will see that the child is seen by git as a normal repository. It does not really show any relationship about the parent.
-
-However, going to the parent and checking the status will show that the parent knows the child.
+However, going to the parent and checking `git status` will show that the parent knows that the child has untracked changes but he cannot tell what they are or what to do with them.
 
 ```bash
 cd ..
 git status #=> says submodule has untracked changes only
 ```
 
-`git status` will show that child has untracked changes, as we would expect.
+Moreover, git add from the parent does not propose files to add:
 
-Then we proceed to commit the child.
+```bash
+git add ... #=> does not propose anything
+```
+
+Then we proceed to add the file from the submodule:
 
 ```bash
 cd Submodule_experiment_child
-git add newfile
-git commit -m "test"
+git add newfile2
 ```
 
-This will create a normal commit in the child repository. This commit is not yet pushed to the remote repository.
+Then we go back to the parent and check the status again to see that git will still not see changes in child, not propose us to commit anything.
+
+```bash
+cd ..
+git status
+```
+
+Finally, we can go back to the child, commit the file. Trying to push the change from the parent will push nothing, so we need to push the child separately.
+
+```bash
+cd Submodule_experiment_child
+git commit -m "test"
+
+cd ..
+git push # => Nothing!
+
+cd Submodule_experiment_child
+git push
+```
+
+This shows that child behaves as a normal git repository, and that it evolves separate from parent. Moreover, add and commit operations are not recursive in submodules.
+
+### Scenario 3: Change child but not parent. Then commit and push child and check parent.
+
+This scenario evaluates what happens to the parent project if we add, commit and push a submodule.
+
+We first start from scenario 2 where a file was committed in child. We saw that the child is seen by git as a normal repository. It does not really show any relationship about the parent. This will create a normal commit in the child repository.
 
 The following happens if we try to push the child from the parent:
 ```bash
@@ -122,13 +149,6 @@ In conclusion:
 * child evolve completely separate from parent: commit and push are not recursive in submodules and need to be managed.
 * git keeps in parent a configuration of the exact version of the submodules it needs. Thus, we need to update it updating the package.
 
-- Scenario 3: change child not parent. Commit parent first
-    cd Submodule_experiment_child
-    git add newfile2
-
-    cd ..
-    git status #=> git will not see changes in child!
-    git add ... #=> does not propose anything
 
 - Scenario 4: change child not parent. Commit child push parent
     cd Submodule_experiment_child
