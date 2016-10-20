@@ -27,19 +27,24 @@ In a nutshell:
 The main setup of the evaluation will be a ''parent'' repository that will contain a ''child'' repository as submodule. For most of the questions (e.g., commit, push, pull) it is enough having both of them as a git repository in your github user. Pull requests will require some extra work: for example, with @tesonep we created a fork of the repositories in each his own github account to emulate the real use case where people will want to change things in Pharo.
 
 1. Create a parent repository (e.g., pharo)
-  https://github.com/guillep/Submodule_experiment_parent
-  git clone git@github.com:guillep/Submodule_experiment_parent.git
+```bash
+# in https://github.com/guillep/Submodule_experiment_parent
+git clone git@github.com:guillep/Submodule_experiment_parent.git
+```
 
 2. Create a child repository (e.g., glamour)
-  https://github.com/guillep/Submodule_experiment_child
-  git clone git@github.com:guillep/Submodule_experiment_child.git
+```bash
+# in https://github.com/guillep/Submodule_experiment_child
+git clone git@github.com:guillep/Submodule_experiment_child.git
+```
 
 3. Install child as submodule of parent
-  https://git-scm.com/book/en/v2/Git-Tools-Submodules
-  git submodule add git@github.com:guillep/Submodule_experiment_child.git
-  # this will add a .gitmodules file and clone the child repository
-  git commit -m "message"
-
+```bash
+# in https://git-scm.com/book/en/v2/Git-Tools-Submodules
+git submodule add git@github.com:guillep/Submodule_experiment_child.git
+# this will add a .gitmodules file and clone the child repository
+git commit -m "message"
+```
   Check for resulting repository:
     https://github.com/guillep/Submodule_experiment_parent/tree/100c67d15ca037680044e30f70b0fc75cd6f5143
 
