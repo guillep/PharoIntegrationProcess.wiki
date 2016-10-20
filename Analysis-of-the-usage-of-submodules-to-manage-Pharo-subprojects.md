@@ -49,39 +49,79 @@ git commit -m "message"
     https://github.com/guillep/Submodule_experiment_parent/tree/100c67d15ca037680044e30f70b0fc75cd6f5143
 
 
-How to publish (commit & push) changes?
+## Q1: How to publish (commit & push) changes?
 
-- Scenario 1: change parent not child
-    #in parent directory
-    touch newfile
-    git add newfile
-    git commit -m "test"
-    git push
-    #Committing and pushing from parent as normal works
+### Scenario 1: Change parent but not child
 
-- Scenario 2: change child not parent. Commit and push from child
-    #in parent directory
-    cd Submodule_experiment_child
-    touch newfile
-    git status #=> sees newfile as it is a normal repo
-    cd .. && git status #=> says submodule has untracked changes only
-    
-    cd Submodule_experiment_child
-    git add newfile
-    git commit -m "test"
-    
-    cd ..
-    git status #=> submodule has new commits
-    git push #=> does not push submodules! 
+This simple (the simplest) scenario just changes the parent without modifying the child project.
 
-    cd Submodule_experiment_child
-    git push #=> pushes child but commited version of parent repository does not see it yet
+```bash
+#in parent directory
+touch newfile
+git add newfile
+git commit -m "test"
+git push
+```
 
-    cd ..
-    git add Submodule_experiment_child
-    git commit -m "updated submodule"
-    git push
-    
+Committing and pushing from parent works as usual. No extra work is required. The relationship between parent and child still works ok.
+
+### Scenario 2: Change child but not parent. Then commit and push child.
+
+```bash
+# in parent directory
+cd Submodule_experiment_child
+touch newfile
+git status #=> sees newfile as it is a normal repo
+```
+
+Here we will see that the child is seen by git as a normal repository. It does not really show any relationship about the parent.
+
+However, going to the parent and checking the status will show that the parent knows the child.
+
+```bash
+cd ..
+git status #=> says submodule has untracked changes only
+```
+
+`git status` will show that child has untracked changes, as we would expect.
+
+Then we proceed to commit the child.
+
+```bash
+cd Submodule_experiment_child
+git add newfile
+git commit -m "test"
+```
+
+This will create a normal commit in the child repository. This commit is not yet pushed to the remote repository.
+
+The following happens if we try to push the child from the parent:
+```bash
+cd ..
+git status #=> submodule has new commits
+git push #=> does not push submodules! 
+```
+
+`git push` is an operation that works only on the current repository and not recursively in submodules. If we want to push childs, the simplest thing (I avoid explaining syntax sugar and helpers explained in https://git-scm.com/docs/git-submodule) to do it is:
+
+```bash
+cd Submodule_experiment_child
+git push #=> pushes child but commited version of parent repository does not see it yet
+```
+
+This push will effectively change the child project, and we will be able to see it in e.g., github's UI. However, checking the github's UI of the parent will show that the parent refers still to the older version of the child. To fix this, we have to create a commit in parent to "update it to the newer version of the child".
+
+```bash
+cd ..
+git add Submodule_experiment_child
+git commit -m "updated submodule"
+git push
+```
+
+In conclusion: 
+* child evolve completely separate from parent: commit and push are not recursive in submodules and need to be managed.
+* git keeps in parent a configuration of the exact version of the submodules it needs. Thus, we need to update it updating the package.
+
 - Scenario 3: change child not parent. Commit parent first
     cd Submodule_experiment_child
     git add newfile2
