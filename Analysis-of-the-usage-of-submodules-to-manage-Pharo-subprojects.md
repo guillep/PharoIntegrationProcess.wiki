@@ -1,25 +1,40 @@
-!Submodule experiments
+# Submodule evaluation
 
-Actions:
-  - commit
-  - pull
-  - push
-  - branch
-  - pull request
-  - [check changes?]
+This page describes some experiments done to evaluate the usage of submodules to work with Pharo. This evaluation is divided first in questions such as "how do we commit a change in a sub-package?". Each question then evaluates several scenarios. The output of each evaluation is the answer to some or all of these questions:
+* how easy is the scenario supported by submodules?
+* what are the steps to succeed in each scenario? (with the idea of automatizing it)
+* what are the conclusions or learnt lessons of the scenario/main question?
 
-Procedure:
+Very probably the chosen scenarios are not exhaustive enough but they may be at least significant for the many use cases of Pharo.
 
-- Setup:
-1) create a parent repository (e.g., pharo)
+## Briefly: what is a git submodule?
+
+Let's consider two separate projects hosted in git, where one requires the usage of the other. We will call the first repository as ''parent'' and the second one as ''child''. The usual scenario would be to load ''child'' as a dependency. However, it may happen that ''parent'' needs to use code from ''child'' and they kind of co-evolve.
+
+We could imagine a simple solution for this as having a clone of ''parent'' and making a clone of ''child'' inside. However, when we commit ''parent'' we want that the **link** between ''parent'' and ''child'' is still respected. If we load ''parent'' in a separate machine, we want that this parent is using the exact version of ''child'' that was used during commit.
+
+This kind of management of git repositories inside git repositories is _eased_ by git submodules.
+
+### How does git submodules work?
+
+In a nutshell:
+
+* ''parent'' and ''child'' evolve separately. They need to be committed, pulled and pushed independently.
+* ''parent'' will only keep two things about ''child'': what was the commit used and what is the repository it came from. It will need this information for reconstructing in a reproducible way ''parent''.
+
+## Setup of the environment
+
+The main setup of the evaluation will be a ''parent'' repository that will contain a ''child'' repository as submodule. For most of the questions (e.g., commit, push, pull) it is enough having both of them as a git repository in your github user. Pull requests will require some extra work: for example, with @tesonep we created a fork of the repositories in each his own github account to emulate the real use case where people will want to change things in Pharo.
+
+1. Create a parent repository (e.g., pharo)
   https://github.com/guillep/Submodule_experiment_parent
   git clone git@github.com:guillep/Submodule_experiment_parent.git
 
-2) create a child repository (e.g., glamour)
+2. Create a child repository (e.g., glamour)
   https://github.com/guillep/Submodule_experiment_child
   git clone git@github.com:guillep/Submodule_experiment_child.git
 
-3) install child as submodule of parent
+3. Install child as submodule of parent
   https://git-scm.com/book/en/v2/Git-Tools-Submodules
   git submodule add git@github.com:guillep/Submodule_experiment_child.git
   # this will add a .gitmodules file and clone the child repository
