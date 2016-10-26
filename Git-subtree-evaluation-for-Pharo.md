@@ -81,7 +81,6 @@ $ git add child/newfile2
 Checking the status again to see that git will still see correctly changes in child.
 
 ```bash
-$ cd ..
 $ git status
 On branch master
 Your branch is up-to-date with 'origin/master'.
