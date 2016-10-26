@@ -47,3 +47,14 @@ Using git subtrees, _parent_ has a copy of _child_. Changes in _child_ can be co
 ### Evaluation
 
 The full evaluation can be found in here: [[Complete Evaluation Report|Git subtree evaluation for Pharo]]
+
+However, here is an executive summary for lazy ones:
+
+* what are the problems that we can have because of it?
+  Well, worst case scenario, git subtrees work as normal subdirectories. They add no extra complexity nor problems (except that they require a special setup with one special command).
+
+* does it lead to a more simple or complicated process?
+  Comparing the result that we may obtain by using normal subdirectories, subtrees do not add any complexity for common operations (add, commit, pull, push). Moreover, subtrees open the door to having sub-projects in separate repositories that can evolve separately.
+
+* what about existing tool support (e.g., things that exist already in github)?
+  Most of it works as normal repositories. Even pull requests. The only scenario where it requires some tooling is when synchronizing a subtree with another repository. However, this tooling is still much simpler to develop than the alternative of having a copy of the code in a normal subdirectory. subtree still lets us easily pulling and pushing from other repositories while with normal subdirectories we would loose the history.
