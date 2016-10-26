@@ -18,8 +18,7 @@ This kind of management of git repositories inside git repositories are in theor
 
 ### In a nutshell: What are git submodules?
 
-* ''parent'' and ''child'' evolve separately. They need to be committed, pulled and pushed independently.
-* ''parent'' will only keep two things about ''child'': what was the commit used and what is the repository it came from. It will need this information for reconstructing in a reproducible way ''parent''.
+Using git submodules, the ''parent'' has a reference (repo url + SHA1 of the commit) to the version of ''child'' that corresponds to him. This means that ''parent'' and ''child'' evolve separately: They need to be committed, pulled and pushed independently.
 
 ## Evaluation
 
@@ -40,5 +39,14 @@ However, here is an executive summary for lazy ones:
     The main drawback is that github is not prepared for this usage that we want to give. The magic github buttons "merge this pull request" will just not work because they are too simple and will lead to inconsistent submodule configurations. And I do not believe there is a way to cancel/remove those buttons . 
 
 ## Git sub tree
+
+### In a nutshell: What are git subtrees?
+
+Using git subtrees, ''parent'' has a copy of ''child''. Changes in ''child'' can be committed altogether with parent ones. This means that both ''parent'' and its copy of ''child'' evolve together. But the copy of ''child'' evolves separately from its original repository. It works as we have a **fork** of ''child'' inside parent''
+
+## Evaluation
+
+The full evaluation can be found in here: [[Complete Evaluation Report|Git submodule evaluation for Pharo]].
+
 
 [[Complete Evaluation Report|Git subtree evaluation for Pharo]]
