@@ -42,7 +42,7 @@ However, here is an executive summary for lazy ones:
 
 ### In a nutshell: What are git subtrees?
 
-Using git subtrees, _parent_ has a copy of _child_. Changes in _child_ can be committed altogether with parent ones. This means that both _parent_ and its copy of _child_ evolve together. But the copy of _child_ evolves separately from its original repository. It works as we have a **fork** of _child_ inside _parent_
+Using git subtrees, _parent_ has a copy of _child_. Changes in _child_ can be committed altogether with parent ones. This means that both _parent_ and its copy of _child_ evolve together. On the one hand, this allows the copy of _child_ to evolve separately from its original repository, as if we have a **fork** of _child_ inside _parent_. However, it does not work as a naive copy of the files, since we can still pull to and push from the original _child_ repository.
 
 ### Evaluation
 
