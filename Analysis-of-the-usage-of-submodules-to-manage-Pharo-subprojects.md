@@ -7,8 +7,7 @@ Very probably the chosen scenarios are not exhaustive enough but they may be at 
 
 ## Git sub module
 
-[[Evaluation|submodule]]
-
+[[Evaluation|Git submdule evaluation for Pharo]]
 ## Git sub tree
 
 [[Evaluation|Git subtree evaluation for Pharo]]
