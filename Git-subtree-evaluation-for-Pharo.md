@@ -1,19 +1,3 @@
-# Subtree evaluation
-
-This page describes some experiments done to evaluate the usage of git subtree to work with Pharo. This evaluation is divided first in questions such as "how do we commit a change in a sub-package?". Each question then evaluates several scenarios. The output of each evaluation is the answer to some or all of these questions:
-* how easy is the scenario supported by subtrees?
-* what are the steps to succeed in each scenario? (with the idea of automatizing it)
-* what are the conclusions or learnt lessons of the scenario/main question?
-
-Very probably the chosen scenarios are not exhaustive enough but they may be at least significant for the many use cases of Pharo.
-
-### How does git submodules work?
-
-In a nutshell:
-
-* ''parent'' and ''child'' evolve separately. They need to be committed, pulled and pushed independently.
-* ''parent'' will only keep two things about ''child'': what was the commit used and what is the repository it came from. It will need this information for reconstructing in a reproducible way ''parent''.
-
 ## Setup of the environment
 
 The main setup of the evaluation will be a ''parent'' repository that will contain a ''child'' repository as submodule. For most of the questions (e.g., commit, push, pull) it is enough having both of them as a git repository in your github user. Pull requests will require some extra work: for example, with @tesonep we created a fork of the repositories in each his own github account to emulate the real use case where people will want to change things in Pharo.
