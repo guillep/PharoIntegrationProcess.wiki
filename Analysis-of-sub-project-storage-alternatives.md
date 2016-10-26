@@ -16,9 +16,18 @@ This kind of management of git repositories inside git repositories are in theor
 
 ## Git sub module
 
-[[Complete Evaluation Report|Git submodule evaluation for Pharo]]
+### In a nutshell: What are git submodules?
 
-Executive summary:
+In a nutshell:
+
+* ''parent'' and ''child'' evolve separately. They need to be committed, pulled and pushed independently.
+* ''parent'' will only keep two things about ''child'': what was the commit used and what is the repository it came from. It will need this information for reconstructing in a reproducible way ''parent''.
+
+## Evaluation
+
+The full evaluation can be found in here: [[Complete Evaluation Report|Git submodule evaluation for Pharo]].
+
+However, here is an executive summary for lazy ones:
 
 * what are the problems that we can have because of it?
   Well, if submodules are not well managed there are a lot of problems that can appear. Version inconsistencies, forgetting to commit stuff, maybe even broken repositories.
