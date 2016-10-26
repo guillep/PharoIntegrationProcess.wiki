@@ -18,8 +18,6 @@ This kind of management of git repositories inside git repositories are in theor
 
 ### In a nutshell: What are git submodules?
 
-In a nutshell:
-
 * ''parent'' and ''child'' evolve separately. They need to be committed, pulled and pushed independently.
 * ''parent'' will only keep two things about ''child'': what was the commit used and what is the repository it came from. It will need this information for reconstructing in a reproducible way ''parent''.
 
