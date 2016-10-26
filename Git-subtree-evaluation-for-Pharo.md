@@ -50,56 +50,66 @@ Committing and pushing from parent works as usual. No extra work is required. Th
 
 ### Scenario 1.2: change child but not parent. Try add and commit from parent
 
-This scenario checks wether add and commit operations work recursively or not in submodules. For that we create and add a file in the child submodule:
+This scenario checks whether add and commit operations work recursively or not in subtrees. For that we create and add a file in the child subtree:
 
 ```bash
-cd Submodule_experiment_child
-touch newfile2
+$ cd child
+$ touch newfile2
 ```
 
-However, going to the parent and checking `git status` will show that the parent knows that the child has untracked changes but he cannot tell what they are or what to do with them.
+Going to the parent and checking `git status` will show that the parent knows exactly what files changed in the child.
 
 ```bash
-cd ..
-git status #=> says submodule has untracked changes only
+$ cd ..
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	child/newfile2
+
+nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-Moreover, git add from the parent does not propose files to add:
+git add works from the parent
 
 ```bash
-git add ... #=> does not propose anything
+$ git add child/newfile2
 ```
 
-Then we proceed to add the file from the submodule:
+Checking the status again to see that git will still see correctly changes in child.
 
 ```bash
-cd Submodule_experiment_child
-git add newfile2
+$ cd ..
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	new file:   child/newfile2
 ```
 
-Then we go back to the parent and check the status again to see that git will still not see changes in child, not propose us to commit anything.
+Finally, we can push the change from the parent.
 
 ```bash
-cd ..
-git status
+$ git push
+Counting objects: 3, done.
+Delta compression using up to 8 threads.
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 373 bytes | 0 bytes/s, done.
+Total 3 (delta 0), reused 0 (delta 0)
+To git@github.com:guillep/Subtree_experiment_parent.git
+   05a9248..d12a264  master -> master
 ```
 
-Finally, we can go back to the child, commit the file. Trying to push the change from the parent will push nothing, so we need to push the child separately.
+This push will effectively change the child project inside parent but not the original child project, and we will be able to see it in e.g., github's UI.
 
-```bash
-cd Submodule_experiment_child
-git commit -m "test"
+* https://github.com/guillep/Subtree_experiment_parent/tree/d12a26477983f28ff1cee148c5b437bf933f7ddb/child
+* https://github.com/guillep/Subtree_experiment_child
 
-cd ..
-git push # => Nothing!
-
-cd Submodule_experiment_child
-git push
-```
-
-This push will effectively change the child project, and we will be able to see it in e.g., github's UI.
-
-This shows that child behaves as a normal git repository, and that it evolves separate from parent. Moreover, add, commit and push operations are not recursive in submodules.
+This shows that child behaves as a normal subfolder. Operations add, commit and push are recursive in subtrees.
 
 ### Scenario 1.3: Change child but not parent. Then commit and push child and check parent.
 
