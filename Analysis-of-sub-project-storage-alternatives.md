@@ -20,7 +20,7 @@ This kind of management of git repositories inside git repositories are in theor
 
 Using git submodules, the ''parent'' has a reference (repo url + SHA1 of the commit) to the version of ''child'' that corresponds to him. This means that ''parent'' and ''child'' evolve separately: They need to be committed, pulled and pushed independently.
 
-## Evaluation
+### Evaluation
 
 The full evaluation can be found in here: [[Complete Evaluation Report|Git submodule evaluation for Pharo]].
 
@@ -44,7 +44,7 @@ However, here is an executive summary for lazy ones:
 
 Using git subtrees, ''parent'' has a copy of ''child''. Changes in ''child'' can be committed altogether with parent ones. This means that both ''parent'' and its copy of ''child'' evolve together. But the copy of ''child'' evolves separately from its original repository. It works as we have a **fork** of ''child'' inside parent''
 
-## Evaluation
+### Evaluation
 
 The full evaluation can be found in here: [[Complete Evaluation Report|Git submodule evaluation for Pharo]].
 
