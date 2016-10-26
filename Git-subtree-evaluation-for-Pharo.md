@@ -110,49 +110,9 @@ This push will effectively change the child project inside parent but not the or
 
 This shows that child behaves as a normal subfolder. Operations add, commit and push are recursive in subtrees.
 
-### Scenario 1.3: Change child but not parent. Then commit and push child and check parent.
-
-This scenario evaluates what happens to the parent project if we add, commit and push a submodule.
-
-We start from where scenario 1.2 stopped: a file was committed and pushed in child repository. We saw that the child is seen by git as a normal repository. It does not really show any relationship about the parent. This will create a normal commit in the child repository.
-
-We saw that the child's github's UI sees the pushed change. However, checking the github's UI of the parent will show that the parent still refers to the older version (commit) of the child. To fix this, we have to create a commit in parent to "update it to the newer version of the child".
-
-```bash
-# in parent
-git add Submodule_experiment_child
-git commit -m "updated submodule"
-git push
-```
-
-This happens because git keeps in parent a configuration of the exact version of the submodules it needs. Without this, git could not ensure that reloading a project could be reproducible.
-
-
-### Scenario 1.4: change child but not parent. Commit child but not push it, push parent
-
-This scenario evaluates what happens in the exact inverse of scenario 3. That is, we commit the child but not push it to the remote scenario. Then we commit the new _configuration_ of the parent, pointing to the new child's commit, and we push it. This should create an inconsistent configuration.
-
-```bash
-cd Submodule_experiment_child
-git add newfile3
-git commit -m "commit child push parent"
-
-cd ..
-git add Submodule_experiment_child
-git commit -m "updated submodule that is not yet pushed"
-git push
-```
-
-This will push only parent! And parent will will depend on a commit that is not yet published (pushed). If we go to github's UI and click on the parent submodule, we will get a 404 error because the commit we are pointing to does not exist in github (but on our local machine).
-
-
 ### Q1 General Conclusion
 
-Since submodules evolve separately, git operations are not submodule recursive (by default), and that the parent git repository keeps a configuration of the exact used commits, managing a project with submodules implies that:
-1. changes in children should be commited and pushed before parent.
-2. then all submodules should then be "added" in parent and committed and pushed.
-
-If it is not done in such way, repositories may be inconsistent and point to non-existent commits.
+Subtrees work as normal directories for operations such as add, commit, pull and push. These operations will work recursively on subdirectories as in any normal git repository. A parent evolves together with its subtrees.
 
 ## Q2: How to get (clone) a repository?
 
