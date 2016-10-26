@@ -46,7 +46,4 @@ Using git subtrees, _parent_ has a copy of _child_. Changes in _child_ can be co
 
 ### Evaluation
 
-The full evaluation can be found in here: [[Complete Evaluation Report|Git submodule evaluation for Pharo]].
-
-
-[[Complete Evaluation Report|Git subtree evaluation for Pharo]]
+The full evaluation can be found in here: [[Complete Evaluation Report|Git subtree evaluation for Pharo]]
