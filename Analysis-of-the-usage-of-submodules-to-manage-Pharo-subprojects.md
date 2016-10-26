@@ -9,6 +9,8 @@ Very probably the chosen scenarios are not exhaustive enough but they may be at 
 
 [[Complete Evaluation Report|Git submodule evaluation for Pharo]]
 
+Executive summary:
+
 * what are the problems that we can have because of it?
   Well, if submodules are not well managed there are a lot of problems that can appear. Version inconsistencies, forgetting to commit stuff, maybe even broken repositories.
 
