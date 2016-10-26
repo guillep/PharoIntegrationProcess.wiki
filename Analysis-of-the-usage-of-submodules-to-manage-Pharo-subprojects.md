@@ -1,10 +1,10 @@
 # Git sub module
 
-[submodule]
+[[Evaluation|submodule]]
 
 # Git sub tree
 
-[subtree]
+[[Evaluation|subtree]]
 
 # Submodule evaluation
 
