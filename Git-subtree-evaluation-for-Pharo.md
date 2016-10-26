@@ -1,29 +1,36 @@
 ## Setup of the environment
 
-The main setup of the evaluation will be a ''parent'' repository that will contain a ''child'' repository as submodule. For most of the questions (e.g., commit, push, pull) it is enough having both of them as a git repository in your github user. Pull requests will require some extra work: for example, with @tesonep we created a fork of the repositories in each his own github account to emulate the real use case where people will want to change things in Pharo.
+The main setup of the evaluation will be a ''parent'' repository that will contain a ''child'' repository as subtree. For most of the questions (e.g., commit, push, pull) it is enough having both of them as a git repository in your github user. Pull requests will require some extra work: for example, with @tesonep we created a fork of the repositories in each his own github account to emulate the real use case where people will want to change things in Pharo.
 
 1. Create a parent repository (e.g., pharo)
 ```bash
-# in https://github.com/guillep/Submodule_experiment_parent
-git clone git@github.com:guillep/Submodule_experiment_parent.git
+# in https://github.com/guillep/Subtree_experiment_parent
+git clone git@github.com:guillep/Subtree_experiment_parent.git
 ```
 
 2. Create a child repository (e.g., glamour)
 ```bash
-# in https://github.com/guillep/Submodule_experiment_child
-git clone git@github.com:guillep/Submodule_experiment_child.git
+# in https://github.com/guillep/Subtree_experiment_child
+git clone git@github.com:guillep/Subtree_experiment_child.git
 ```
 
-3. Install child as submodule of parent
+3. Install child as subtree of parent
 ```bash
-# in https://git-scm.com/book/en/v2/Git-Tools-Submodules
-git submodule add git@github.com:guillep/Submodule_experiment_child.git
-# this will add a .gitmodules file and clone the child repository
-git commit -m "message"
+$ git subtree add --prefix=child git@github.com:guillep/Subtree_experiment_child.git master                                                     git fetch git@github.com:guillep/Subtree_experiment_child.git master
+warning: no common commits
+remote: Counting objects: 3, done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), done.
+From github.com:guillep/Subtree_experiment_child
+ * branch            master     -> FETCH_HEAD
+Added dir 'child'
 ```
-  Check for resulting repository:
-    https://github.com/guillep/Submodule_experiment_parent/tree/100c67d15ca037680044e30f70b0fc75cd6f5143
 
+This will load the child into parent, and create a couple of commits: first it is the initial commit imported from the child repo into ours; second is the commit that _merges_ or includes the child into our parent repository.
+ 
+Check for resulting repository:
+    https://github.com/guillep/Subtree_experiment_parent/tree/0ceaea21e3e21354df5f6d63a07333f6576af4e6    
+    https://github.com/guillep/Subtree_experiment_parent/commits/0ceaea21e3e21354df5f6d63a07333f6576af4e6
 
 ## Q1: How to publish (commit & push) changes?
 
