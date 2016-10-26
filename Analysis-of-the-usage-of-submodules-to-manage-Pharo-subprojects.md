@@ -7,7 +7,20 @@ Very probably the chosen scenarios are not exhaustive enough but they may be at 
 
 ## Git sub module
 
-[[Evaluation|Git submdule evaluation for Pharo]]
+[[Complete Evaluation Report|Git submodule evaluation for Pharo]]
+
+* what are the problems that we can have because of it?
+  Well, if submodules are not well managed there are a lot of problems that can appear. Version inconsistencies, forgetting to commit stuff, maybe even broken repositories.
+
+* does it lead to a more simple or complicated process?
+   It's to my opinion equally complicated to what we have with monticello today. The main difference is that we have a lot of tools built on top of monticello, such as slices, and we will need to make our own for git.
+
+* can it be (easily) automated?
+  In my opinion and also talking with Pablo we think it could be automated really easily. First, it requires some extra git operations and discipline to enforce some order, but a tool can do that for us (check my link for specifics). Second it may require that we develop some tool to manage merges but we believe it's pretty straight forward.
+
+* what about existing tool support (e.g., things that exist already in github)?
+    The main drawback is that github is not prepared for this usage that we want to give. The magic github buttons "merge this pull request" will just not work because they are too simple and will lead to inconsistent submodule configurations. And I do not believe there is a way to cancel/remove those buttons . 
+
 ## Git sub tree
 
-[[Evaluation|Git subtree evaluation for Pharo]]
+[[Complete Evaluation Report|Git subtree evaluation for Pharo]]
