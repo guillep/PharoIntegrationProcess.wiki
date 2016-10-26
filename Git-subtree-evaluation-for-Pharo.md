@@ -234,48 +234,63 @@ This scenario checks what happens in the child if we create a branch in the pare
 
 ```bash
 #in parent
-git checkout -b test
-cd Submodule_experiment_child
-git branch #=> still in master. Normal
+$ git checkout -b test
+$ cd child
+$ git branch #=> test
 ```
 
-As submodules evolve separately, branches in them also are manage separately. Branches created in the parent are not seen in the childs and vice-versa. Moreover, as we saw before parents only know childs specific commits but not what branch was used during development. 
+As subtrees are managed as normal directories, the branch in the parent means that the code in the child is branched too. It is a normal subdirectory.
 
 ### Scenario 4.2: create branch in child
 
 This scenario checks what happens in the parent when a branch is created in the child.
 
 ```bash
-cd Submodule_experiment_child
-git checkout -b test
-    
+$ cd child
+$ git checkout -b test2
+
 # go to parent
-cd ..
-git status #=> no changes!
+$ cd ..
+$ git branch #=> test2
 ```
 
-We see that the parent does not know if the child created branches or not. Links between submodules are commit based, no branch based.
+We see again that the parent shares the branch with the child.
+
+### Q4 General conclusions
+
+In subtrees, branching works as if the subtree is a normal subdirectory. Thus the child is branched along with the parent.
 
 ## Q5: How to do pull requests?
 
-We evaluated in this case a single scenario were in a second forked repository:
-* a change was made in child
-* parent was updated to point to new commit of child
-* then we issued two pull requests: one from child and one from parent.
+### Scenario 5.1: Fork the parent repository and issue a pull request
+
+This scenario works as with any other github repository.
+
+### Scenario 5.2: Fork the child repository and issue a pull request to the parent
+
+Pull requests cannot be directly done from a the original child repository to the parent's subtree. Both the subtree and the child original repository evolve separately. We can `pull` and `push` between them as long as we have permissions.
 
 ### Q5 Conclusions
 
-Merging these pull requests (or trying to) independently showed the following:
+Having pull requests in a subtree based repository works well in the simple scenario of forking the entire repository (Scenario 5.1). This has no difference with making the sub-project a normal subdirectory.
 
-* Making a pull request on the parent will not "drag over" changes in childs. Actually it will just drag "pointers to the childs" but when doing `git submodules update` it will fail, as if the submodules commit were not pushed. This happens because they were pushed but in the repository of the one that made the pull request, but the repository that is pulling does not have any knowledge of where it is. It is the same problem as in scenario 1.4.
+However, forking just the child and then contributing back to the parent (Scenario 5.2) is not as simple. We would require some extra work in here. Imagine that we have the following projects:
 
-* On the contrary, accepting first the pull requests in the childs will make the parent pull request succeed.
+* Pharo\Pharo-core
+* GT\Glamour
 
-Some options we where thinking that could solve these problems:
+In Scenario 5.1 if GT\Glamour is imported as a subtree in Pharo\Pharo-Core this works well.
+To make Scenario 5.2, we should however, change it slightly:
 
-* Option 1: issue pull request for child and parents. Then the parent pull request will fail until the childs are integrated. Actually it does not fail, but it cannot build, because submodules cannot be updated, because commits cannot be found.
+* Pharo\Pharo-Core
+* Pharo\Glamour
+* GT\Glamour (fork of Pharo\Glamour or the inverse).
 
-* Option 2: issue a pull request for parent only and build some infrastructure to support merging childs. Then at validation and integration time, two things should be done:
-  * first should take from the pull request the list of changed submodules
-  * then a merge should be done from the remote repository into each submodule. How to match each submodule should be done by convention as we do not have any extra information in the pull request.
-  * once all submodules are merged, validation can take place, or a new integration can take place by committing and pushing first all submodules, then parent
+And Pharo\Glamour subtree of Pharo\Pharo-Core.
+
+This setup has:
+* all the advantages of scenario 1. We may work with Pharo as a single entity and do transversal commits that affect pharo-core and glamour together.
+* This allows Glamour to evolve independently in a separate repository without dragging all pharo libraries with it.
+* A pull request may be issued from GT\Glamour to Pharo\Glamour and vice-versa.
+
+However, pull requests cannot be yet done from Pharo\Pharo-Core to Pharo\Glamour, nor vice-versa. This means that these two should be synchronized (via `subtree pull` and `subtree push`) with the corresponding repositories.
