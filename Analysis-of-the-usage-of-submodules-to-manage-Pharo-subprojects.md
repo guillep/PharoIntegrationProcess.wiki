@@ -1,3 +1,11 @@
+# Git sub module
+
+[submodule]
+
+# Git sub tree
+
+[subtree]
+
 # Submodule evaluation
 
 This page describes some experiments done to evaluate the usage of submodules to work with Pharo. This evaluation is divided first in questions such as "how do we commit a change in a sub-package?". Each question then evaluates several scenarios. The output of each evaluation is the answer to some or all of these questions:
