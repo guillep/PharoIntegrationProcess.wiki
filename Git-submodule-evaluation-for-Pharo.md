@@ -5,21 +5,21 @@ The main setup of the evaluation will be a ''parent'' repository that will conta
 1. Create a parent repository (e.g., pharo)
 ```bash
 # in https://github.com/guillep/Submodule_experiment_parent
-git clone git@github.com:guillep/Submodule_experiment_parent.git
+$ git clone git@github.com:guillep/Submodule_experiment_parent.git
 ```
 
 2. Create a child repository (e.g., glamour)
 ```bash
 # in https://github.com/guillep/Submodule_experiment_child
-git clone git@github.com:guillep/Submodule_experiment_child.git
+$ git clone git@github.com:guillep/Submodule_experiment_child.git
 ```
 
 3. Install child as submodule of parent
 ```bash
 # in https://git-scm.com/book/en/v2/Git-Tools-Submodules
-git submodule add git@github.com:guillep/Submodule_experiment_child.git
+$ git submodule add git@github.com:guillep/Submodule_experiment_child.git
 # this will add a .gitmodules file and clone the child repository
-git commit -m "message"
+$ git commit -m "message"
 ```
   Check for resulting repository:
     https://github.com/guillep/Submodule_experiment_parent/tree/100c67d15ca037680044e30f70b0fc75cd6f5143
@@ -33,10 +33,10 @@ This simple (the simplest) scenario just changes the parent without modifying th
 
 ```bash
 #in parent directory
-touch newfile
-git add newfile
-git commit -m "test"
-git push
+$ touch newfile
+$ git add newfile
+$ git commit -m "test"
+$ git push
 ```
 
 Committing and pushing from parent works as usual. No extra work is required. The relationship between parent and child still works ok.
@@ -46,48 +46,48 @@ Committing and pushing from parent works as usual. No extra work is required. Th
 This scenario checks wether add and commit operations work recursively or not in submodules. For that we create and add a file in the child submodule:
 
 ```bash
-cd Submodule_experiment_child
-touch newfile2
+$ cd Submodule_experiment_child
+$ touch newfile2
 ```
 
 However, going to the parent and checking `git status` will show that the parent knows that the child has untracked changes but he cannot tell what they are or what to do with them.
 
 ```bash
-cd ..
-git status #=> says submodule has untracked changes only
+$ cd ..
+$ git status #=> says submodule has untracked changes only
 ```
 
 Moreover, git add from the parent does not propose files to add:
 
 ```bash
-git add ... #=> does not propose anything
+$ git add ... #=> does not propose anything
 ```
 
 Then we proceed to add the file from the submodule:
 
 ```bash
-cd Submodule_experiment_child
-git add newfile2
+$ cd Submodule_experiment_child
+$ git add newfile2
 ```
 
 Then we go back to the parent and check the status again to see that git will still not see changes in child, not propose us to commit anything.
 
 ```bash
-cd ..
-git status
+$ cd ..
+$ git status
 ```
 
 Finally, we can go back to the child, commit the file. Trying to push the change from the parent will push nothing, so we need to push the child separately.
 
 ```bash
-cd Submodule_experiment_child
-git commit -m "test"
+$ cd Submodule_experiment_child
+$ git commit -m "test"
 
-cd ..
-git push # => Nothing!
+$ cd ..
+$ git push # => Nothing!
 
-cd Submodule_experiment_child
-git push
+$ cd Submodule_experiment_child
+$ git push
 ```
 
 This push will effectively change the child project, and we will be able to see it in e.g., github's UI.
@@ -104,9 +104,9 @@ We saw that the child's github's UI sees the pushed change. However, checking th
 
 ```bash
 # in parent
-git add Submodule_experiment_child
-git commit -m "updated submodule"
-git push
+$ git add Submodule_experiment_child
+$ git commit -m "updated submodule"
+$ git push
 ```
 
 This happens because git keeps in parent a configuration of the exact version of the submodules it needs. Without this, git could not ensure that reloading a project could be reproducible.
@@ -117,14 +117,14 @@ This happens because git keeps in parent a configuration of the exact version of
 This scenario evaluates what happens in the exact inverse of scenario 3. That is, we commit the child but not push it to the remote scenario. Then we commit the new _configuration_ of the parent, pointing to the new child's commit, and we push it. This should create an inconsistent configuration.
 
 ```bash
-cd Submodule_experiment_child
-git add newfile3
-git commit -m "commit child push parent"
+$ cd Submodule_experiment_child
+$ git add newfile3
+$ git commit -m "commit child push parent"
 
 cd ..
-git add Submodule_experiment_child
-git commit -m "updated submodule that is not yet pushed"
-git push
+$ git add Submodule_experiment_child
+$ git commit -m "updated submodule that is not yet pushed"
+$ git push
 ```
 
 This will push only parent! And parent will will depend on a commit that is not yet published (pushed). If we go to github's UI and click on the parent submodule, we will get a 404 error because the commit we are pointing to does not exist in github (but on our local machine).
@@ -145,12 +145,12 @@ If it is not done in such way, repositories may be inconsistent and point to non
 This scenario evaluates what steps are to be done when cloning a repository with submodules. For this, we clone in a separate directory the repository, initialize the submodules, and then we check the status of the submodule.
 
 ```bash
-git clone git@github.com:guillep/Submodule_experiment_parent.git parent2
-git submodule init
-git submodule update
+$ git clone git@github.com:guillep/Submodule_experiment_parent.git parent2
+$ git submodule init
+$ git submodule update
 
-cd Submodule_experiment_child
-git status
+$ cd Submodule_experiment_child
+$ git status
 ```
 
 This shows that:
@@ -162,11 +162,11 @@ This shows that:
 This scenario checks if the link between parent and child really is versioned. For this we take and old version of the parent repository that should point to an old version of the child repository, and we check that what is fetched in the child is the correct commit.
 
 ```bash
-git clone ... or git init, fetch, pull...
-git reset --hard 100c67d15ca037680044e30f70b0fc75cd6f5143
+$ git clone ... or git init, fetch, pull...
+$ git reset --hard 100c67d15ca037680044e30f70b0fc75cd6f5143
 
-git submodule init
-git submodule update
+$ git submodule init
+$ git submodule update
 ```
 
 Again, here the loaded commit is the correct one, and we have the same dettached head problem as in scenario 2.
@@ -177,24 +177,24 @@ This scenario checks what happens when we clone a repository that has inconsiste
 
 ```bash
 #commit but not push child
-touch newfiletopull
-git add newfiletopull
-git commit -m "newfiletopull"
+$ touch newfiletopull
+$ git add newfiletopull
+$ git commit -m "newfiletopull"
     
-cd ..
-git add Submodule_experiment_child
-git commit -m "updated submodule that is not yet pushed"
-git push
+$ cd ..
+$ git add Submodule_experiment_child
+$ git commit -m "updated submodule that is not yet pushed"
+$ git push
 ```
 
 Cloning the project in a separate directory will work, but the submodule initialization will fail. 
     
 ```
 #clone in new folder
-git clone git@github.com:guillep/Submodule_experiment_parent.git parentBadChild
-cd parentBadChild
-git submodule init
-git submodule update #=> cannot checkout!
+$ git clone git@github.com:guillep/Submodule_experiment_parent.git parentBadChild
+$ cd parentBadChild
+$ git submodule init
+$ git submodule update #=> cannot checkout!
 ```
 
 ### Q2 General conclusions
@@ -212,15 +212,15 @@ This scenario checks whether pulling a parent with changes creates some conflict
 
 ```bash
 #in parent in a second cloned repository
-touch newfiletopull
-git add newfiletopull
-git commit -m "newfiletopull"
-git push
+$ touch newfiletopull
+$ git add newfiletopull
+$ git commit -m "newfiletopull"
+$ git push
 ```
 
 ```bash
 #in parent in first repository
-git pull
+$ git pull
 ```
 
 Pulling a parent project just works as a normal project and shows no problems.
@@ -231,21 +231,21 @@ This scenario checks what happens when we change a child submodule and we pull t
 
 ```bash
 #in child in second cloned repository
-touch newfiletopull
-git add newfiletopull
-git commit -m "newfiletopull"
-git push
-cd .. #go to parent
-git add Submodule_experiment_child
-git commit -m "updated submodule"
-git push
+$ touch newfiletopull
+$ git add newfiletopull
+$ git commit -m "newfiletopull"
+$ git push
+$ cd .. #go to parent
+$ git add Submodule_experiment_child
+$ git commit -m "updated submodule"
+$ git push
 ```
 
 ```bash
 #in parent in second cloned repository
-git pull
-git status #=> detects that parent depends on child commit that has to be pulled
-git submodule update
+$ git pull
+$ git status #=> detects that parent depends on child commit that has to be pulled
+$ git submodule update
 ```
 
 This shows that pulling will not update childs directly. For that, we require to do a submodule update. However, this may make us lose local changes in the submodule.
@@ -256,33 +256,33 @@ This scenario checks the co-evolution of projects. A submodule can be cloned ind
    
 ```bash
 #in child in second cloned repository
-touch newfiletopull
-git add newfiletopull
-git commit -m "newfiletopull"
-git push
+$ touch newfiletopull
+$ git add newfiletopull
+$ git commit -m "newfiletopull"
+$ git push
 ```
 
 We will see that doing a `git submodule update` will not change the child submodule, because it will load a specific commmit: the specific commit that we used when we committed the parent.
 
 ```bash
 #in parent in second cloned repository
-git status #=> does not realize changes in child. This is normal
-git pull #=> does nothing
-git submodule update
+$ git status #=> does not realize changes in child. This is normal
+$ git pull #=> does nothing
+$ git submodule update
 ```
 
 If we want to update the child, we need to go into it and do a pull from the correct repository/branch where the updates are. And then, we need to update the parent to use the new child's commit.
 
 ```bash
 # go to child and pull
-cd Submodule_experiment_child
-git pull
+$ cd Submodule_experiment_child
+$ git pull
 
 #need to update parent
-cd ..
-git add Submodule_experiment_child
-git commit -m "update submodule"
-git push
+$ cd ..
+$ git add Submodule_experiment_child
+$ git commit -m "update submodule"
+$ git push
 ```
 
 ### Q3 General Conclusions
@@ -297,9 +297,9 @@ This scenario checks what happens in the child if we create a branch in the pare
 
 ```bash
 #in parent
-git checkout -b test
-cd Submodule_experiment_child
-git branch #=> still in master. Normal
+$ git checkout -b test
+$ cd Submodule_experiment_child
+$ git branch #=> still in master. Normal
 ```
 
 As submodules evolve separately, branches in them also are manage separately. Branches created in the parent are not seen in the childs and vice-versa. Moreover, as we saw before parents only know childs specific commits but not what branch was used during development. 
@@ -309,12 +309,12 @@ As submodules evolve separately, branches in them also are manage separately. Br
 This scenario checks what happens in the parent when a branch is created in the child.
 
 ```bash
-cd Submodule_experiment_child
-git checkout -b test
+$ cd Submodule_experiment_child
+$ git checkout -b test
     
 # go to parent
-cd ..
-git status #=> no changes!
+$ cd ..
+$ git status #=> no changes!
 ```
 
 We see that the parent does not know if the child created branches or not. Links between submodules are commit based, no branch based.
