@@ -181,59 +181,50 @@ touch newfiletopull
 git add newfiletopull
 git commit -m "newfiletopull"
 git push
-cd .. #go to parent
-git add Submodule_experiment_child
-git commit -m "updated submodule"
-git push
 ```
 
 ```bash
 #in parent in second cloned repository
-git pull
-git status #=> detects that parent depends on child commit that has to be pulled
-git submodule update
+$ git pull
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+nothing to commit, working directory clean
 ```
 
-This shows that pulling will not update childs directly. For that, we require to do a submodule update. However, this may make us lose local changes in the submodule.
+This shows that pulling will update children directly as any other sub directory.
 
 ### Scenario 3.3: change child independently of parent and then pull in parent
 
-This scenario checks the co-evolution of projects. A submodule can be cloned independently of the parent, be changed and have new commits. What happens in the parent if a submodule has changes.
+This scenario checks the co-evolution of projects. A subtree can be cloned independently of the parent from its original repository, be changed and have new commits. What happens in the parent if a subtree has changes.
    
 ```bash
 #in child in second cloned repository
-touch newfiletopull
-git add newfiletopull
-git commit -m "newfiletopull"
-git push
+$ touch newfiletopull
+$ git add newfiletopull
+$ git commit -m "newfiletopull"
+$ git push
 ```
 
-We will see that doing a `git submodule update` will not change the child submodule, because it will load a specific commmit: the specific commit that we used when we committed the parent.
+We will see that doing a `git pull` from the parent will not change the child subtree.
 
 ```bash
 #in parent in second cloned repository
-git status #=> does not realize changes in child. This is normal
-git pull #=> does nothing
-git submodule update
+$ git status #=> does not realize changes in child. This is normal
+$ git pull #=> does nothing
 ```
 
-If we want to update the child, we need to go into it and do a pull from the correct repository/branch where the updates are. And then, we need to update the parent to use the new child's commit.
+If we want to update the child, we need to do a subtree pull from the correct repository/branch where the updates are.
 
 ```bash
-# go to child and pull
-cd Submodule_experiment_child
-git pull
-
-#need to update parent
-cd ..
-git add Submodule_experiment_child
-git commit -m "update submodule"
-git push
+$ git subtree pull --prefix=child git@github.com:guillep/Subtree_experiment_child.git master
 ```
+
+This will import the commit from the remote repository and do the according merge (if possible). Take into account that a subtree pull cannot be done if the working directory is dirty.
 
 ### Q3 General Conclusions
 
-Updating submodules should be done separately. Also, we should be careful if we have local changes: we need to merge them instead of simply doing a `git submodule update`.
+Updating subtrees is simple when we are managing a single repository. However, keeping the synchronized with external repositories requires a `git subtree pull` operation instead of a normal `git pull`.
 
 ## Q4: How to branch?
 
