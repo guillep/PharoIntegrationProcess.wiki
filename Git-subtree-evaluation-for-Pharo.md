@@ -118,67 +118,37 @@ Subtrees work as normal directories for operations such as add, commit, pull and
 
 ### Scenario 2.1: clone latest version
 
-This scenario evaluates what steps are to be done when cloning a repository with submodules. For this, we clone in a separate directory the repository, initialize the submodules, and then we check the status of the submodule.
+This scenario evaluates what steps are to be done when cloning a repository with subtrees. For this, we clone in a separate directory the repository and then we check the status of the subtree.
 
 ```bash
-git clone git@github.com:guillep/Submodule_experiment_parent.git parent2
-git submodule init
-git submodule update
-
-cd Submodule_experiment_child
-git status
+$ git clone git@github.com:guillep/Subtree_experiment_parent.git parent2
+$ cd parent2/child
+$ ls
+newfile  README.md
+$ git remote -v                                                                                                                 origin	git@github.com:guillep/Subtree_experiment_parent.git (fetch)
+origin	git@github.com:guillep/Subtree_experiment_parent.git (push)
 ```
 
 This shows that:
-* the required commit was loaded as demanded
-* however, the submodule is in a "detached head mode". This means that it is just the commit but there is no branch used. This means that if any work is meant to do in such submodule, a branch should be created or checked out, otherwise, there is a risk of losing all commits. 
+* the required commit was loaded as demanded, as we have the expected files
+* however, the git remotes show that while using normal git commands, we are going through the parent. Thus, we are not just pulling and pushing to the original child's repository (as it happened with submodules).
 
 ### Scenario 2.2: clone specific (older version) should clone correct child
 
 This scenario checks if the link between parent and child really is versioned. For this we take and old version of the parent repository that should point to an old version of the child repository, and we check that what is fetched in the child is the correct commit.
 
 ```bash
-git clone ... or git init, fetch, pull...
-git reset --hard 100c67d15ca037680044e30f70b0fc75cd6f5143
-
-git submodule init
-git submodule update
+$ git clone ... or git init, fetch, pull...
+$ git reset --hard 05a9248541e347454e873fcc7ae4d64b86987b04
+$ ls
+README.md
 ```
 
-Again, here the loaded commit is the correct one, and we have the same dettached head problem as in scenario 2.
-
-### Scenario 2.3: clone parent whose child commit has not been pushed!
-
-This scenario checks what happens when we clone a repository that has inconsistent child submodules. That is, submodules whose commits were not pushed.
-
-```bash
-#commit but not push child
-touch newfiletopull
-git add newfiletopull
-git commit -m "newfiletopull"
-    
-cd ..
-git add Submodule_experiment_child
-git commit -m "updated submodule that is not yet pushed"
-git push
-```
-
-Cloning the project in a separate directory will work, but the submodule initialization will fail. 
-    
-```
-#clone in new folder
-git clone git@github.com:guillep/Submodule_experiment_parent.git parentBadChild
-cd parentBadChild
-git submodule init
-git submodule update #=> cannot checkout!
-```
+Again, here the loaded commit is the correct one.
 
 ### Q2 General conclusions
 
-Getting/Fetching/Cloning a repository with submodules requires some extra actions:
- * submodule init and update
- * also this fetches a specific commit and is not aware of branches so as they are they are not editable. Branches should be checked out for each submodule.
-
+Getting/Fetching/Cloning a repository with subtrees works as using any normal subdirectory. There is no extra bookeeping as it was required with submodules. This also avoids inconsistencies (e.g., pushed the parent but not the child) which removes corner case scenarios.
 
 ## Q3: How to update (pull/merge) changes?
 
