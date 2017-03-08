@@ -9,6 +9,8 @@ We should show examples and document the new process.
 
 Ideally, the new process will use Iceberg for all git interactions. Esteban already implemented several Iceberg plugins that provide support for the new process (PR management and branch creation from issues). 
 
+This path is still not usable as there is a Bug in iceberg handing a big number of repositories (as it is the case).
+
 > TODO: How to download these plugins?
 
 ## Plan B: the backup plan
