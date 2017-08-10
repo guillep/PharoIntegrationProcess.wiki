@@ -21,7 +21,7 @@ Click on the little button on the top right to access iceberg settings and confi
 
 And activate the option:
 
-![](figures/iceberg_system_repositories_settings_.png)
+![](figures/iceberg_system_repositories_settings.png)
 
 > Current iceberg version does not refresh automatically. Close Iceberg and re-open it to see the changes take place.
 
