@@ -128,6 +128,8 @@ And issue the pull request!
 
 > _Pro Tip:_ It is recommended to put the issue url in the pull request description.
 
+Then go back to your issue entry in fogbugz, set its state to _Fix Review Needed_ and put a link to the pull request as well as other comments related to the solution as description.
+
 ## Step 4: Follow your pull request
 
 If you go to github, you'll see your pull request open and that some checks are running.
