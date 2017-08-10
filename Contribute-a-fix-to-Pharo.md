@@ -132,7 +132,7 @@ And issue the pull request!
 
 If you go to github, you'll see your pull request open and that some checks are running.
 
-![](figures/pr_checks_.png)
+![](figures/pr_checks.png)
 
 You can click in details to go see the jenkins job validating the pull request.
 
