@@ -2,10 +2,19 @@
 
 ### Download and launch latest 7.0 pharo:
 
+If you have a nice command line environment (wget, readline, bash), download latest development pharo using zeroconf.
+
+> _Pro tip_: If you're on windows and you want a nice command line environment, install [msys](http://mingw.org/wiki/msys)
+
 ```smalltalk
 wget -O - get.pharo.org/70+vm | bash
 ./pharo-ui Pharo.image
 ```
+
+If you don't have a command line environment, you can download both image and vm manually from the following links:
+
+ - Image: http://files.pharo.org/image/70/latest-32.zip
+ - VM: http://files.pharo.org/vm/pharo-spur32/win/stable-20170720.zip
 
 ### Fork the Pharo repository
 
