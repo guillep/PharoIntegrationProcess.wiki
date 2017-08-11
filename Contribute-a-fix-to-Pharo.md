@@ -58,7 +58,21 @@ The red line indicates there is a repository that misses a local repository. If 
 
 > This is broken so far...
 
-#### Option 2: if you already have a pharo clone
+#### Option 2: if you make (or already have) an external pharo clone
+
+- Make an external clone if you don't have one
+
+> For windows users: you may encounter some problems to manage files with long names. Use the [following workaround](http://pingec.si/blog/articles/msysgit-longpath/) to solve them.
+
+From the command line, you can clone your fork of the pharo repository using the following:
+
+```bash
+$ git clone https://github.com/[YOUR_GITHUB_USER]/pharo.git
+```
+
+Otherwise, you can use your preferred graphical tool such as GitKraken, SmartGit, GitExtensions, TortoiseGit...
+
+- Import your clone into iceberg
 
 Click on the **Edit...** button and the following dialog will appear:
 
