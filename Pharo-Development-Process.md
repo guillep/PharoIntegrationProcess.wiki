@@ -1,0 +1,35 @@
+# The Pharo Repository
+
+So far, Pharo releases a new version once a year, around the month of may.
+
+In 2017, the development process of Pharo moved to a [git based repository](https://github.com/pharo-project/pharo). Contributions are expected in the form of pull requests.
+
+The Pharo repository is organized in two main branches:
+ - **master**: branch of the latest stable pharo release. So far this points to latest pharo 6.0 and it will be updated with next Pharo 7 release. It does not manage 6.1 or other intermediate versions so far because previous versions were not managed through git.
+ - **development**: branch of the current development
+
+By default, pharo development takes place in the **development** branch. This means that [latest images](http://files.pharo.org/image/70/) are generated from the development branch, and people contributing should start from it.
+This means in practice:
+
+ - bug fixes should be worked on branches started from **development**
+ - pull requests should be issued to the **development** branch
+
+# Validation Process
+
+Once a pull request is issued, the [inria jenkins server](ci.inria.fr/pharo-ci-jenkins2/) will launch the [validation process](https://ci.inria.fr/pharo-ci-jenkins2/job/Test%20pending%20pull%20request%20and%20branch%20Pipeline/view/change-requests/). The validation process proceeds then to execute the job described in the `Jenkinsfile` file in the pharo repository.
+
+Having a jenkins file to describe the build process is good because it forces us to version the build process along with the built code. This jenkins file is written in a groovy dsl named [scripted pipeline](https://jenkins.io/doc/pipeline/). So far the process makes the following steps:
+
+ 1. Checks out the code
+ 2. Bootstraps the image (generate an image from sources)
+ 3. Runs several initializations on the bootstrapped image, generating several intermediate images
+   - *compiler* image containing just the compiler
+   - *core* image containing compiler and packages
+   - *monticello bootstrap* image containing core + monticello for local repositories
+   - *monticello* image containing monticello bootstrap and remote repositories
+   - *metacello* image containining monticello with metacello
+   - full image loads `BaselineOfIDE` into a metacello image to generate the final image
+ 4. All 32 bit images are transformed into 64 bits format. We are not generating 64 bits images form scratch because the loading of `BaselineOfIDE` makes the VM crash.
+ 5. Run tests on all platforms 
+
+# Integration and delivery
