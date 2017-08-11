@@ -33,3 +33,34 @@ Having a jenkins file to describe the build process is good because it forces us
  5. Run tests on all platforms 
 
 # Integration and delivery
+
+Integration happens when somebody with admin rights in the pharo repository accepts a pull request for merge. This can be done from two different places:
+
+- From the github UI
+
+Github proposes the following button at the bottom of a pull request page.
+
+![](figures/merge_github.png)
+
+From there you can merge, rebase, or even squash the change.
+
+- From iceberg
+
+Pharo integrators can also use the github plugin from iceberg to review and accept pull requests:
+
+![](figures/iceberg_github_plugin.png)
+
+If you select **Review pull requests...**, iceberg will show you the pull requests of your *origin* repository.
+If you want to take a look at the pull requests in a given remote, go to the remotes tab and access the github plugin from there.
+
+![](figures/iceberg_show_pull_requests.png)
+
+That view will show you for each open pull request:
+ - the url
+ - its author
+ - if it can cleanly merge
+ - its status (if validations passed)
+ 
+If you want to review a given pull request, in the contextual menu you have the option **Review pull request...**. This will take you to the following view:
+
+![](figures/iceberg_merge_pull_request.png)
