@@ -71,7 +71,9 @@ You'll be given three options:
  - **Merge into image**: merge the changes into your image so you can test locally.
  - **Accept pull request**: opens a dialog to merge and close the pull request.
  - **Reject pull request**: closes the pull request without merging it.
- 
+
+So far, the plugin does not communicate to FogBugz. This means you will need to close the corresponding issue by hand.
+
 # Continuous Delivery
 
 After every integration, the validation process will run again against the development branch. When run against the development branch, an extra step uploading the generated images to the file server before running the tests. Build artifacts are uploaded to:
