@@ -51,7 +51,7 @@ The red line indicates there is a repository that misses a local repository. If 
 
 #### Option 2: if you already have a pharo clone
 
-Click on the **Clone** button and the following dialog will appear:
+Click on the **Edit...** button and the following dialog will appear:
 
 ![](figures/iceberg_select_clone_location.png)
 
