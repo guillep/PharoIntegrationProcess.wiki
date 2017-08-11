@@ -64,3 +64,10 @@ That view will show you for each open pull request:
 If you want to review a given pull request, in the contextual menu you have the option **Review pull request...**. This will take you to the following view:
 
 ![](figures/iceberg_merge_pull_request.png)
+
+That view will show you the commits in the pull request (in bold) and its ancestors. On the right, you'll see the diff of that commit against its previous commit, against its destination (usually the development branch) and against the image. Below, you'll see other metadata such as the author, data and time, commit id and pull request comment.
+
+You'll be given three options:
+ - **Merge into image**: merge the changes into your image so you can test locally.
+ - **Accept pull request**: opens a dialog to merge and close the pull request.
+ - **Reject pull request**: closes the pull request without merging it.
