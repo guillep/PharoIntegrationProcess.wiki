@@ -20,7 +20,7 @@ If you don't have a command line environment, you can download both image and vm
 
 All changes you'll do will be versionned in your own fork of the [pharo repository](https://github.com/pharo-project/pharo). Then, from your fork you'll be able to issue pull requests to pharo, where they will be reviewed, and luckily, integrated.
 
-Go to [pharo github's repository](https://github.com/pharo-project/pharo) and clieck on the fork button on the top right. Yes, this means that you'll need a github account to contribute to pharo, yes.
+Go to [pharo github's repository](https://github.com/pharo-project/pharo) and click on the fork button on the top right. Yes, this means that you'll need a github account to contribute to pharo, yes.
 
 ### Setup Iceberg
 
