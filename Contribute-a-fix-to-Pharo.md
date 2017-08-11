@@ -88,11 +88,14 @@ Once that is done, you'll see that iceberg refreshes and shows you the correct d
 
 ### Tell iceberg about your fork
 
-Once iceberg is configured, you need to tell him about your fork. Remote repositories are called **remotes** in git. You can configure them by going to the remotes tab in the repository.
+Once iceberg is configured, you need to tell him about your pharo's repository and your fork. Remote repositories are called **remotes** in git. You can configure them by going to the remotes tab in the repository.
 
 ![](figures/iceberg_pharo_remotes.png)
 
-You can click on the **Add remote** option and configure a remote with your name and repository url.
+You can click on the **Add remote** option and configure a remote with a name and repository url.
+
+ - if you cloned pharo-project/pharo: you need to add your fork as a remote.
+ - if you cloned YOUR_FORK/pharo: you need to add pharo repository as a remote.
 
 Finally, the most reasonable way to work is to configure pharo's repository as a *default pull remote* and you fork as *default push remote*.
 Do a right click on each of the remotes and select *Make default pull/push remote* respectively.
