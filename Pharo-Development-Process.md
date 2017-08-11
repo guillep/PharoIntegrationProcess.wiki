@@ -32,7 +32,7 @@ Having a jenkins file to describe the build process is good because it forces us
  4. All 32 bit images are transformed into 64 bits format. We are not generating 64 bits images form scratch because the loading of `BaselineOfIDE` makes the VM crash.
  5. Run tests on all platforms 
 
-# Integration and delivery
+# Integration
 
 Integration happens when somebody with admin rights in the pharo repository accepts a pull request for merge. This can be done from two different places:
 
@@ -71,3 +71,36 @@ You'll be given three options:
  - **Merge into image**: merge the changes into your image so you can test locally.
  - **Accept pull request**: opens a dialog to merge and close the pull request.
  - **Reject pull request**: closes the pull request without merging it.
+ 
+# Continuous Delivery
+
+After every integration, the validation process will run again against the development branch. When run against the development branch, an extra step uploading the generated images to the file server before running the tests. Build artifacts are uploaded to:
+
+> http://files.pharo.org/image/70/
+
+And are named following this name convention:
+
+> Pharo[KIND]-7.0.0-alpha.build.[BUILD_NUMBER].sha.[HASH].arch.[ARCHITECTURE]bit.zip
+
+Where:
+
+- **KIND**: is the kind of image as explained before:
+   - *compiler* image containing just the compiler
+   - *core* image containing compiler and packages
+   - *monticello bootstrap* image containing core + monticello for local repositories
+   - *monticello* image containing monticello bootstrap and remote repositories
+   - *metacello* image containining monticello with metacello
+   - an empty kind means full image
+- **BUILD_NUMBER**: is the number of the jenkins build that generated the artifact
+- **HASH**: is the hash of the commit built
+- **ARCHITECTURE**: 32 or 64 bits
+
+Moreover, other artifacts are uploaded for simplicity:
+ - **latest.zip**: is the latest 32 bits pharo image
+ - **latest-32.zip**: same as latest.zip
+ - **latest-64.zip**: is the latest 64 bits pharo image
+ - **latest-minimal.zip**: is the latest 32 bits metacello pharo image
+ - **latest-minimal-32.zip**: same as latest-minimal.zip
+ - **latest-minimal-64.zip**: is the latest 64 bits metacello pharo image
+ 
+These update also automatically the zeroconf scripts.
