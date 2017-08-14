@@ -10,12 +10,29 @@ In your fork, you should keep a copy of the same branches, plus one branch for e
 2. pull from the development branch in the pharo remote
 3. push your development branch to your remote fork
 
+If you do it from iceberg, remember to set up your default pull/push remotes (remotes tab).
+
+In the command line, this is equivalent to:
+
+```bash
+$ git checkout development
+$ git pull [PHARO_ORIGIN] development
+$ git push [FORK_ORIGIN] development
+```
+If you don't remember you remotes from the command line, you can do:
+
+```bash
+$ git remotes -v
+```
+
 ## If you mistakenly committed to development
 
 You should generally not commit to development. All commits into development should be included via pull requests. However, it may happen that you commit in your development branch by mistake. This causes some confusion in git because it will ask you to merge your local branch with the remote ones before committing and so on... Several solutions are possible for this:
 
-- Alternative 1: if you did not push your commit to your remote fork, and you have no changes that you want to keep, you can throw away your repository directory and clone again.
-- Alternative 2 (expert): you can manually rebind your branch to the commit that should be.
+### Alternative 1 - Throw everything
+
+If you did not push your commit to your remote fork, and you have no changes that you want to keep, you can throw away your repository directory and clone again.
+### Alternative 2 (expert): you can manually rebind your branch to the commit that should be.
   - Check pharo repository for its latest commit id. This is the commit id that you should use.
   - Check out that commit in your repository
 ```bash
