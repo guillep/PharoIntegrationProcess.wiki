@@ -1,2 +1,2 @@
 - [Contributing to Pharo](Contribute-a-fix-to-Pharo)
-- [Keep your repo in sync](Keep your repo in sync)
+- [Keep your repo in sync](Keep-your-repo-in-sync)
