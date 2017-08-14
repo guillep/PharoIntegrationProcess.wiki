@@ -1,1 +1,1 @@
-[Contributing to Pharo](a)
+[Contributing to Pharo](Contribute-a-fix-to-Pharo)
