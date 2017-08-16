@@ -23,7 +23,29 @@ Such initialization happens in the `#snapshot:andQuit:` method. `#snapshot:andQu
 When a session is started, all elements registered in the startup list are started up.
 When a session is stopped, all elements registered in the shutdown list are shut down.
 
-## Managing Startup and Shutdown lists
+Users can hook into this mechanism to launch actions at the starting or closing of an image.
+
+## Registering a startup/shutdown action
+
+You can register a session handler as follows:
+
+```smalltalk
+SessionManager default
+    register: (ClassSessionHandler forClassNamed: self name)
+    inCategory: SessionManager default userCategory.
+```
+    
+Or alternatively, by talking to the corresponding category:
+
+```smalltalk
+SessionManager default userCategory register: (ClassSessionHandler forClassNamed: self name)
+```
+
+This will install in the system an entry in the session manager that will call your class upon a startup or shutdown with the `#startUp:` and `#shutDown:` messages. The former receives as argument a boolean that indicates if the image is booting (true) or if it is a running image that was just saved (false. The latter receives as argument a boolean indicates if the image is quitting (true) or not (false).
+
+> Warning: startup and shutdown actions should be quick and non-blocking. Otherwise, you'll just slow-down the boot of your the system. If you need to do a long/blocking task on startup, create a startup action that launch such long/blocking task in a separate process running in User priority.
+
+## Advanced Startup and Shutdown lists
 
 The startup and shutdown lists can be accessed through the messages:
 
@@ -60,22 +82,6 @@ The most common handler implementation so far is the `ClassSessionHandler`, that
 ```smalltalk
 ClassSessionHandler forClassNamed: aClassName
 ```
-
-We can register a session handler as follows
-
-```smalltalk
-SessionManager default
-    register: (ClassSessionHandler forClassNamed: self name)
-    inCategory: SessionManager default systemCategory.
-```
-    
-Or alternatively, by talking to the corresponding category:
-
-```smalltalk
-SessionManager default systemCategory register: (ClassSessionHandler forClassNamed: self name)
-```
-> Warning: startup and shutdown actions should be quick and non-blocking. Otherwise, you'll just slow-down the boot of your the system. If you need to do a long/blocking task on startup, create a startup action that launch such long/blocking task in a separate process running in User priority.
-
 ## System Category Priorities
 
 A system category internally prioritizes its elements to provide a fine grained control on the startup and shutdown order.
