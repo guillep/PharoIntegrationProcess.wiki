@@ -43,7 +43,7 @@ SessionManager default userCategory register: (ClassSessionHandler forClassNamed
 
 This will install in the system an entry in the session manager that will call your class upon a startup or shutdown with the `#startUp:` and `#shutDown:` messages. The former receives as argument a boolean that indicates if the image is booting (true) or if it is a running image that was just saved (false. The latter receives as argument a boolean indicates if the image is quitting (true) or not (false).
 
-> Warning: startup and shutdown actions should be quick and non-blocking. Otherwise, you'll just slow-down the boot of your the system. If you need to do a long/blocking task on startup, create a startup action that launch such long/blocking task in a separate process running in User priority.
+> Warning: startup and shutdown actions should be quick and non-blocking. Otherwise, you'll slow-down the boot of the system. If you need to do a long/blocking task on startup, create a startup action that launch such long/blocking task in a separate process running in User priority.
 
 ## Advanced Startup and Shutdown lists
 
