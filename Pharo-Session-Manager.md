@@ -92,6 +92,8 @@ SessionManager default systemCategory
 
 By default, if no priority is specified, a default priority is used. Every category answers to the message #defaultPriority.
 
+> Tip: startup and shutdown actions should be quick and non-blocking. Otherwise, you'll just slow-down the boot of your the system. If you need to do a long/blocking task on startup, create a startup action that launch such long/blocking task in a separate process running in User priority.
+
 ## How does an image restart from the point it was before
 
 An important point in the image startup is how does it manage to restart from the point where it was executing when it was saved.
