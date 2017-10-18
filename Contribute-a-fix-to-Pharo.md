@@ -95,7 +95,7 @@ Once iceberg is configured, you need to tell him about your pharo's repository a
 You can click on the **Add remote** option and configure a remote with a name and repository url.
 
  - if you cloned pharo-project/pharo: you need to add your fork as a remote.
- - if you cloned YOUR_FORK/pharo: you need to add pharo repository as a remote.
+ - if you cloned YOUR_FORK/pharo: you need to add pharo repository as a remote (git@github.com:pharo-project/pharo.git).
 
 Finally, the most reasonable way to work is to configure pharo's repository as a *default pull remote* and you fork as *default push remote*.
 Do a right click on each of the remotes and select *Make default pull/push remote* respectively.
